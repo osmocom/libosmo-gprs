@@ -1172,6 +1172,103 @@ static void test_dl_tbf_ccch_assign(void)
 	cleanup_test();
 }
 
+/* Create a DL RLC data block (GPRS) carrying a chunk of a never-ending LLC PDU (no LI) */
+static struct msgb *create_dl_data_block_no_li(uint8_t dl_tfi, uint8_t usf,
+					       enum gprs_rlcmac_coding_scheme cs,
+					       uint8_t bsn, bool fbi, uint8_t fill)
+{
+	struct msgb *msg = msgb_alloc(128, __func__);
+	struct gprs_rlcmac_rlc_dl_data_header *hdr;
+
+	hdr = (struct gprs_rlcmac_rlc_dl_data_header *)msgb_put(msg, gprs_rlcmac_mcs_size_dl(cs));
+	memset(hdr, fill, msgb_length(msg));
+	*hdr = (struct gprs_rlcmac_rlc_dl_data_header) {
+		.pt = 0, /* RLC/MAC block contains an RLC data block */
+		.usf = usf,
+		.tfi = dl_tfi,
+		.fbi = fbi ? 1 : 0,
+		.bsn = bsn,
+		.e = 1, /* no LI: the whole block belongs to one LLC PDU */
+	};
+	return msg;
+}
+
+static void send_dl_data_block(struct msgb *dl_data_msg, uint8_t ts_nr, uint32_t fn)
+{
+	struct osmo_gprs_rlcmac_prim *rlcmac_prim;
+	int rc;
+
+	rlcmac_prim = osmo_gprs_rlcmac_prim_alloc_l1ctl_pdch_data_ind(ts_nr, fn, 0, 0, 0,
+								      msgb_data(dl_data_msg),
+								      msgb_length(dl_data_msg));
+	rc = osmo_gprs_rlcmac_prim_lower_up(rlcmac_prim);
+	OSMO_ASSERT(rc == 0);
+	msgb_free(dl_data_msg);
+}
+
+/* The network sends a never-ending DL LLC PDU (RLC data blocks without LI)
+ * exceeding GPRS_RLCMAC_LLC_PDU_MAX_LEN.  RLC/MAC shall discard it (instead
+ * of overflowing the LLC reassembly buffer), and keep discarding until its end,
+ * then assemble the next LLC PDU normally.  Related: OS#7157 in osmo-pcu. */
+static void test_dl_tbf_llc_overflow(void)
+{
+	struct osmo_gprs_rlcmac_prim *rlcmac_prim;
+	struct gprs_rlcmac_rlc_dl_data_header *hdr;
+	struct msgb *dl_data_msg;
+	uint8_t *payload;
+	int rc;
+
+	printf("=== %s start ===\n", __func__);
+	prepare_test();
+	uint32_t ptmsi = 0x00001234;
+	char *imsi = "1234567890";
+	uint32_t tlli = 0x0000001;
+	uint8_t ts_nr = 7;
+	uint8_t usf = 0;
+	uint32_t rts_fn = 4;
+	uint8_t dl_tfi = 0;
+	const enum gprs_rlcmac_coding_scheme cs = GPRS_RLCMAC_CS_4;
+	const unsigned int payload_len = gprs_rlcmac_mcs_size_dl(cs) - sizeof(*hdr);
+	/* Enough blocks to exceed GPRS_RLCMAC_LLC_PDU_MAX_LEN, plus a few more
+	 * to verify that the tail of the oversized PDU is discarded too: */
+	const unsigned int num_blocks = GPRS_RLCMAC_LLC_PDU_MAX_LEN / payload_len + 4;
+	unsigned int bsn;
+
+	/* Notify RLCMAC about our TLLI */
+	rlcmac_prim = osmo_gprs_rlcmac_prim_alloc_gmmrr_assign_req(GPRS_RLCMAC_TLLI_UNASSIGNED, tlli);
+	rlcmac_prim->gmmrr.assign_req.ptmsi = ptmsi;
+	OSMO_STRLCPY_ARRAY(rlcmac_prim->gmmrr.assign_req.imsi, imsi);
+	rc = osmo_gprs_rlcmac_prim_upper_down(rlcmac_prim);
+
+	OSMO_ASSERT(sizeof(ccch_imm_ass_pkt_dl_tbf) == GSM_MACBLOCK_LEN);
+	rlcmac_prim = osmo_gprs_rlcmac_prim_alloc_l1ctl_ccch_data_ind(0, ccch_imm_ass_pkt_dl_tbf);
+	rc = osmo_gprs_rlcmac_prim_lower_up(rlcmac_prim);
+	OSMO_ASSERT(rc == 0);
+
+	/* Transmit a never-ending DL LLC PDU MS<-PCU (no LI, FBI=0) */
+	printf("Sending %u DL data blocks (%s) without LI\n", num_blocks, gprs_rlcmac_mcs_name(cs));
+	for (bsn = 0; bsn < num_blocks; bsn++) {
+		dl_data_msg = create_dl_data_block_no_li(dl_tfi, usf, cs, bsn, false, 0xaa);
+		send_dl_data_block(dl_data_msg, ts_nr, rts_fn);
+		rts_fn = fn_next_block(rts_fn);
+	}
+
+	/* Final block (FBI=1): the 1st LI terminates the oversized LLC PDU,
+	 * the 2nd LI delimits a new LLC PDU, which must be forwarded upwards. */
+	dl_data_msg = create_dl_data_block_no_li(dl_tfi, usf, cs, bsn, true, 0x2b);
+	hdr = (struct gprs_rlcmac_rlc_dl_data_header *)msgb_data(dl_data_msg);
+	hdr->e = 0; /* LI follows */
+	hdr->lime[0] = (struct gprs_rlcmac_rlc_li_field) { .li = 10, .m = 1, .e = 0 };
+	hdr->lime[1] = (struct gprs_rlcmac_rlc_li_field) { .li = sizeof(llc_dummy_command), .m = 0, .e = 1 };
+	payload = (uint8_t *)&hdr->lime[2];
+	memset(&payload[0], 0xaa, 10);
+	memcpy(&payload[10], llc_dummy_command, sizeof(llc_dummy_command));
+	send_dl_data_block(dl_data_msg, ts_nr, rts_fn);
+
+	printf("=== %s end ===\n", __func__);
+	cleanup_test();
+}
+
 /* PCU allocates a DL TBF through PCH ImmAss for MS (when in packet-idle). Then
  * upper layers want to transmit more data so during DL ACK/NACK a new UL TBF is
  * requested. */
@@ -1403,6 +1500,7 @@ int main(int argc, char *argv[])
 	test_dl_tbf_ccch_assign_requests_ul_tbf_pacch();
 	test_ccch_pag_req1();
 	test_ul_tbf_2_llc_blocks_in_1_cs4_rlc_block();
+	test_dl_tbf_llc_overflow();
 
 	talloc_free(tall_ctx);
 }

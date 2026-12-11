@@ -1157,3 +1157,444 @@ DLGLOBAL INFO UL_TBF_ASS{IDLE}: Deallocated
 DLGLOBAL INFO UL_TBF{FINISHED}: Send L1CTL-CFG_UL_TBF.req ul_tbf_nr=0 (release)
 DLGLOBAL DEBUG Tx to lower layers: L1CTL-CFG_UL_TBF.request
 DLGLOBAL INFO UL_TBF{FINISHED}: Deallocated
+DLGLOBAL INFO Rx from upper layers: GMMRR-ASSIGN.request
+DLGLOBAL INFO GMMRR-ASSIGN.req: creating new entity TLLI=0x00000001
+DLGLOBAL INFO DL_TBF_ASS{IDLE}: Allocated
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-CCCH_DATA.indication
+DLGLOBAL DEBUG Tx to lower layers: L1CTL-PDCH_ESTABLISH.request
+DLGLOBAL INFO DL_TBF_ASS{IDLE}: Received Event RX_CCCH_IMM_ASS
+DLGLOBAL INFO DL_TBF_ASS{IDLE}: Got PCH IMM_ASS (DL_TBF): DL_TFI=0 TS=7
+DLGLOBAL INFO DL_TBF_ASS{IDLE}: state_chg to COMPLETED
+DLGLOBAL INFO DL_TBF{NEW}: Allocated
+DLGLOBAL INFO DL_TBF{NEW}: Received Event DL_ASS_COMPL
+DLGLOBAL INFO TBF(DL:NR-0:TLLI-00000001) Send L1CTL-CFG_DL_TBF.req dl_slotmask=0x80 dl_tfi=0
+DLGLOBAL DEBUG Tx to lower layers: L1CTL-CFG_DL_TBF.request
+DLGLOBAL INFO DL_TBF{NEW}: state_chg to FLOW
+DLGLOBAL INFO DL_TBF_ASS{COMPLETED}: state_chg to IDLE
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=0 .. V(R)=0)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=0, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 0 storing in window (0..63)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 64 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 1
+DLGLOBAL DEBUG - Taking block 0 out, raising V(Q) to 1
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=0 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=1 .. V(R)=1)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=1, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 1 storing in window (1..64)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 65 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 2
+DLGLOBAL DEBUG - Taking block 1 out, raising V(Q) to 2
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=1 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=2 .. V(R)=2)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=2, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 2 storing in window (2..65)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 66 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 3
+DLGLOBAL DEBUG - Taking block 2 out, raising V(Q) to 3
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=2 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=3 .. V(R)=3)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=3, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 3 storing in window (3..66)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 67 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 4
+DLGLOBAL DEBUG - Taking block 3 out, raising V(Q) to 4
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=3 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=4 .. V(R)=4)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=4, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 4 storing in window (4..67)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 68 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 5
+DLGLOBAL DEBUG - Taking block 4 out, raising V(Q) to 5
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=4 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=5 .. V(R)=5)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=5, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 5 storing in window (5..68)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 69 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 6
+DLGLOBAL DEBUG - Taking block 5 out, raising V(Q) to 6
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=5 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=6 .. V(R)=6)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=6, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 6 storing in window (6..69)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 70 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 7
+DLGLOBAL DEBUG - Taking block 6 out, raising V(Q) to 7
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=6 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=7 .. V(R)=7)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=7, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 7 storing in window (7..70)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 71 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 8
+DLGLOBAL DEBUG - Taking block 7 out, raising V(Q) to 8
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=7 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=8 .. V(R)=8)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=8, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 8 storing in window (8..71)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 72 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 9
+DLGLOBAL DEBUG - Taking block 8 out, raising V(Q) to 9
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=8 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=9 .. V(R)=9)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=9, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 9 storing in window (9..72)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 73 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 10
+DLGLOBAL DEBUG - Taking block 9 out, raising V(Q) to 10
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=9 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=10 .. V(R)=10)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=10, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 10 storing in window (10..73)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 74 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 11
+DLGLOBAL DEBUG - Taking block 10 out, raising V(Q) to 11
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=10 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=11 .. V(R)=11)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=11, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 11 storing in window (11..74)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 75 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 12
+DLGLOBAL DEBUG - Taking block 11 out, raising V(Q) to 12
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=11 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=12 .. V(R)=12)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=12, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 12 storing in window (12..75)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 76 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 13
+DLGLOBAL DEBUG - Taking block 12 out, raising V(Q) to 13
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=12 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=13 .. V(R)=13)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=13, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 13 storing in window (13..76)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 77 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 14
+DLGLOBAL DEBUG - Taking block 13 out, raising V(Q) to 14
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=13 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=14 .. V(R)=14)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=14, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 14 storing in window (14..77)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 78 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 15
+DLGLOBAL DEBUG - Taking block 14 out, raising V(Q) to 15
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=14 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=15 .. V(R)=15)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=15, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 15 storing in window (15..78)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 79 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 16
+DLGLOBAL DEBUG - Taking block 15 out, raising V(Q) to 16
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=15 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=16 .. V(R)=16)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=16, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 16 storing in window (16..79)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 80 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 17
+DLGLOBAL DEBUG - Taking block 16 out, raising V(Q) to 17
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=16 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=17 .. V(R)=17)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=17, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 17 storing in window (17..80)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 81 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 18
+DLGLOBAL DEBUG - Taking block 17 out, raising V(Q) to 18
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=17 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=18 .. V(R)=18)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=18, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 18 storing in window (18..81)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 82 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 19
+DLGLOBAL DEBUG - Taking block 18 out, raising V(Q) to 19
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=18 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=19 .. V(R)=19)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=19, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 19 storing in window (19..82)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 83 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 20
+DLGLOBAL DEBUG - Taking block 19 out, raising V(Q) to 20
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=19 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=20 .. V(R)=20)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=20, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 20 storing in window (20..83)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 84 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 21
+DLGLOBAL DEBUG - Taking block 20 out, raising V(Q) to 21
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=20 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=21 .. V(R)=21)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=21, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 21 storing in window (21..84)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 85 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 22
+DLGLOBAL DEBUG - Taking block 21 out, raising V(Q) to 22
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=21 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=22 .. V(R)=22)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=22, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 22 storing in window (22..85)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 86 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 23
+DLGLOBAL DEBUG - Taking block 22 out, raising V(Q) to 23
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=22 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=23 .. V(R)=23)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=23, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 23 storing in window (23..86)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 87 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 24
+DLGLOBAL DEBUG - Taking block 23 out, raising V(Q) to 24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=23 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=24 .. V(R)=24)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=24, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 24 storing in window (24..87)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 88 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 25
+DLGLOBAL DEBUG - Taking block 24 out, raising V(Q) to 25
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=24 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=25 .. V(R)=25)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=25, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 25 storing in window (25..88)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 89 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 26
+DLGLOBAL DEBUG - Taking block 25 out, raising V(Q) to 26
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=25 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=26 .. V(R)=26)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=26, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 26 storing in window (26..89)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 90 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 27
+DLGLOBAL DEBUG - Taking block 26 out, raising V(Q) to 27
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=26 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=27 .. V(R)=27)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=27, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 27 storing in window (27..90)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 91 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 28
+DLGLOBAL DEBUG - Taking block 27 out, raising V(Q) to 28
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=27 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=28 .. V(R)=28)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=28, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 28 storing in window (28..91)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 92 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 29
+DLGLOBAL DEBUG - Taking block 28 out, raising V(Q) to 29
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=28 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=29 .. V(R)=29)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=29, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 29 storing in window (29..92)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 93 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 30
+DLGLOBAL DEBUG - Taking block 29 out, raising V(Q) to 30
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=29 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=30 .. V(R)=30)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=30, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 30 storing in window (30..93)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 94 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 31
+DLGLOBAL DEBUG - Taking block 30 out, raising V(Q) to 31
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 starts at offset 0, length=50, is_complete=0
+DLGLOBAL NOTICE TBF(DL:NR-0:TLLI-00000001) DL LLC PDU exceeds max length (1500 + 50 > 1543), discarding
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=30 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=31 .. V(R)=31)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=31, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 31 storing in window (31..94)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 95 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 32
+DLGLOBAL DEBUG - Taking block 31 out, raising V(Q) to 32
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=31 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=32 .. V(R)=32)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=32, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 32 storing in window (32..95)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 96 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 33
+DLGLOBAL DEBUG - Taking block 32 out, raising V(Q) to 33
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=32 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=33 .. V(R)=33)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=0, BSN=33, SPB=0, S/P=0 RRBP=0, E=1, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 33 storing in window (33..96)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa aa 
+DLGLOBAL DEBUG - Mark BSN 97 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 34
+DLGLOBAL DEBUG - Taking block 33 out, raising V(Q) to 34
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=33 FBI=0
+DLGLOBAL DEBUG Rx from lower layers: L1CTL-PDCH_DATA.indication
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Rx new DL data
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) DL DATA TFI=0 received (V(Q)=34 .. V(R)=34)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Got CS-4 RLC data block: FBI=1, BSN=34, SPB=0, S/P=0 RRBP=0, E=0, bitoffs=24
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) BSN 34 storing in window (34..97)
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) data_length=50, data=2a 19 aa aa aa aa aa aa aa aa aa aa 43 c0 01 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
+DLGLOBAL DEBUG - Mark BSN 98 as INVALID
+DLGLOBAL DEBUG - Raising V(R) to 35
+DLGLOBAL DEBUG - Taking block 34 out, raising V(Q) to 35
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Assembling frames: (len=50)
+DLGLOBAL DEBUG DL DATA LI contains extension octet: LI=10, M=1, E=0, count=0
+DLGLOBAL DEBUG DL DATA LI contains extension octet: LI=6, M=0, E=1, count=1
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 1 completes the discarded oversized LLC PDU
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Frame 2 starts at offset 12, length=6, is_complete=1
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) complete UL frame len=6
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) No gaps in received block, last block: BSN=34 FBI=1
+DLGLOBAL DEBUG TBF(DL:NR-0:TLLI-00000001) Finished with DL TBF
+DLGLOBAL INFO DL_TBF{FLOW}: Received Event LAST_DL_DATA_RECVD
+DLGLOBAL INFO DL_TBF{FLOW}: state_chg to FINISHED
+DLGLOBAL INFO DL_TBF_ASS{IDLE}: Deallocated
+DLGLOBAL INFO DL_TBF{FINISHED}: Deallocated

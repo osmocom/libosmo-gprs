@@ -242,6 +242,16 @@ static int gprs_rlcmac_dl_tbf_assemble_forward_llc(struct gprs_rlcmac_dl_tbf *dl
 		struct gprs_rlcmac_rlc_llc_chunk *frame = &frames[i];
 		struct osmo_gprs_rlcmac_prim *rlcmac_prim;
 
+		if (dl_tbf->llc_rx_discard) {
+			/* Drop the remaining chunks of an oversized LLC PDU */
+			if (frame->is_complete) {
+				LOGPTBFDL(dl_tbf, LOGL_DEBUG, "Frame %d completes the discarded "
+					  "oversized LLC PDU\n", i + 1);
+				dl_tbf->llc_rx_discard = false;
+			}
+			continue;
+		}
+
 		if (!dl_tbf->llc_rx_msg) {
 			rlcmac_prim = gprs_rlcmac_prim_alloc_grr_unitdata_ind(dl_tbf->tbf.gre->tlli,
 									      NULL,
@@ -258,6 +268,19 @@ static int gprs_rlcmac_dl_tbf_assemble_forward_llc(struct gprs_rlcmac_dl_tbf *dl
 				"length=%d, is_complete=%d\n",
 				i + 1, frame->offset, frame->length,
 				frame->is_complete);
+
+			if (msgb_tailroom(dl_tbf->llc_rx_msg) < frame->length) {
+				LOGPTBFDL(dl_tbf, LOGL_NOTICE, "DL LLC PDU exceeds max length "
+					  "(%u + %u > %u), discarding\n",
+					  msgb_l3len(dl_tbf->llc_rx_msg), frame->length,
+					  GPRS_RLCMAC_LLC_PDU_MAX_LEN);
+				msgb_free(dl_tbf->llc_rx_msg);
+				dl_tbf->llc_rx_msg = NULL;
+				/* Discard until the end of this PDU (LI or FBI=1) */
+				if (!frame->is_complete)
+					dl_tbf->llc_rx_discard = true;
+				continue;
+			}
 
 			memcpy(msgb_put(dl_tbf->llc_rx_msg, frame->length),
 			       data + frame->offset, frame->length);

@@ -24,6 +24,8 @@ struct gprs_rlcmac_dl_tbf {
 
 	/* Currently LLC frame being filled from RLC blocks */
 	struct msgb *llc_rx_msg;
+	/* Discard DL data until the end of the current (oversized) LLC PDU */
+	bool llc_rx_discard;
 
 	/* Holds state of all generated in-transit RLC blocks */
 	struct gprs_rlcmac_rlc_block_store *blkst;
