@@ -1170,28 +1170,22 @@ osmo_csn1_stream_decode(csnStream_t* ar, const CSN_DESCR* pDescr, struct bitvec 
          *  <list: octet(count + offset)>
          */
         gint16 count = *pui8DATA(data, (gint16)pDescr->descr.value);
-
         count += pDescr->i; /* Adjusted by offset */
 
-        if (count > 0)
+        remaining_bits_len -= count * 8;
+        if (remaining_bits_len < 0)
         {
-          remaining_bits_len -= count * 8;
+          return ProcessError(readIndex,"osmo_csn1_stream_decode", CSN_ERROR_NEED_MORE_BITS_TO_UNPACK, pDescr);
+        }
 
-          if (remaining_bits_len < 0)
-          {
-            return ProcessError(readIndex,"osmo_csn1_stream_decode", CSN_ERROR_NEED_MORE_BITS_TO_UNPACK, pDescr);
-          }
-
-          pui8 = pui8DATA(data, pDescr->offset);
-
-          while (count > 0)
-          {
-	    *pui8 = bitvec_read_field(vector, readIndex, 8);
-            LOGPC(DLCSN1, LOGL_DEBUG, "%s = 0x%x | ", pDescr->sz , (unsigned)*pui8);
-            pui8++;
-            bit_offset += 8;
-            count--;
-          }
+        pui8 = pui8DATA(data, pDescr->offset);
+        while (count > 0)
+        {
+          *pui8 = bitvec_read_field(vector, readIndex, 8);
+          LOGPC(DLCSN1, LOGL_DEBUG, "%s = 0x%x | ", pDescr->sz , (unsigned)*pui8);
+          pui8++;
+          bit_offset += 8;
+          count--;
         }
 
         pDescr++;
