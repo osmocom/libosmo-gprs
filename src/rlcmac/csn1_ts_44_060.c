@@ -3996,7 +3996,7 @@ static const
 CSN_DESCR_BEGIN(Reference_Frequency_t)
   M_UINT(Reference_Frequency_t, NUMBER, 4),
   M_UINT_OFFSET(Reference_Frequency_t, Length, 4, 3),
-  M_VAR_ARRAY  (Reference_Frequency_t, Contents[0], Length, 0),
+  M_VAR_ARRAY  (Reference_Frequency_t, Contents, Length, 0),
 CSN_DESCR_END  (Reference_Frequency_t)
 
 static const
