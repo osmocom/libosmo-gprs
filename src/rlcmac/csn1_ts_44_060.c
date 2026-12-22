@@ -1604,14 +1604,14 @@ CSN_DESCR_END  (Mobile_Identity_t)
 static const
 CSN_DESCR_BEGIN(Page_request_for_TBF_establishment_t)
   M_UNION      (Page_request_for_TBF_establishment_t, 2),
-  M_UINT_ARRAY (Page_request_for_TBF_establishment_t, u.PTMSI, 8, 4),/* bit (32) == 8*4 */
+  M_UINT_ARRAY (Page_request_for_TBF_establishment_t, u.PTMSI.TMSI, 8, 4),/* bit (32) == 8*4 */
   M_TYPE       (Page_request_for_TBF_establishment_t, u.Mobile_Identity, Mobile_Identity_t),
 CSN_DESCR_END  (Page_request_for_TBF_establishment_t)
 
 static const
 CSN_DESCR_BEGIN(Page_request_for_RR_conn_t)
   M_UNION      (Page_request_for_RR_conn_t, 2),
-  M_UINT_ARRAY (Page_request_for_RR_conn_t, u.TMSI, 8, 4),/* bit (32) == 8*4 */
+  M_UINT_ARRAY (Page_request_for_RR_conn_t, u.TMSI.TMSI, 8, 4),/* bit (32) == 8*4 */
   M_TYPE       (Page_request_for_RR_conn_t, u.Mobile_Identity, Mobile_Identity_t),
 
   M_UINT       (Page_request_for_RR_conn_t,  CHANNEL_NEEDED,  2),
