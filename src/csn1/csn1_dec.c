@@ -1170,7 +1170,16 @@ osmo_csn1_stream_decode(csnStream_t* ar, const CSN_DESCR* pDescr, struct bitvec 
          *  <list: octet(count + offset)>
          */
         gint16 count = *pui8DATA(data, (gint16)pDescr->descr.value);
+        guint32 nSizeArray = (guint32)((uintptr_t)pDescr->aux_fn);
+
         count += pDescr->i; /* Adjusted by offset */
+
+        if (count > nSizeArray) {
+          LOGPC(DLCSN1, LOGL_ERROR,
+                "error: %s: too many elements (%u > %u) in variable array. Increase its size!",
+                pDescr->sz, count, nSizeArray);
+          return ProcessError(readIndex, "osmo_csn1_stream_decode", CSN_ERROR_STREAM_NOT_SUPPORTED, pDescr);
+        }
 
         remaining_bits_len -= count * 8;
         if (remaining_bits_len < 0)
