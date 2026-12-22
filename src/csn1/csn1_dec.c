@@ -249,6 +249,7 @@ osmo_csn1_stream_decode(csnStream_t* ar, const CSN_DESCR* pDescr, struct bitvec 
       {
         guint8  no_of_bits  = (guint8) pDescr->i;
         guint16 nCount = (guint16)pDescr->descr.value; /* nCount supplied by value i.e. M_UINT_ARRAY(...) */
+        guint32 nSizeArray = (guint32)((uintptr_t)pDescr->aux_fn);
 
         if (pDescr->value != 0)
         { /* nCount specified by a reference to field holding value i.e. M_VAR_UINT_ARRAY(...) */
@@ -260,10 +261,16 @@ osmo_csn1_stream_decode(csnStream_t* ar, const CSN_DESCR* pDescr, struct bitvec 
           remaining_bits_len -= (no_of_bits*nCount);
           if (no_of_bits <= 8)
           {
+            if (nCount > nSizeArray) {
+              LOGPC(DLCSN1, LOGL_ERROR,
+                    "error: %s: too many elements (%u > %u) in (variable) uint array. Increase its size!",
+                    pDescr->sz, nCount, nSizeArray);
+              return ProcessError(readIndex, "osmo_csn1_stream_decode", CSN_ERROR_STREAM_NOT_SUPPORTED, pDescr);
+            }
             pui8 = pui8DATA(data, pDescr->offset);
             do
             {
-	      *pui8 = bitvec_read_field(vector, readIndex, no_of_bits);
+              *pui8 = bitvec_read_field(vector, readIndex, no_of_bits);
               LOGPC(DLCSN1, LOGL_DEBUG, "%s = %u | ", pDescr->sz , (unsigned)*pui8);
               pui8++;
               bit_offset += no_of_bits;
@@ -708,6 +715,7 @@ osmo_csn1_stream_decode(csnStream_t* ar, const CSN_DESCR* pDescr, struct bitvec 
           {
             guint8  no_of_bits  = (guint8) pDescr->i;
             guint16 nCount = (guint16)pDescr->descr.value; /* nCount supplied by value i.e. M_UINT_ARRAY(...) */
+            guint32 nSizeArray = (guint32)((uintptr_t)pDescr->aux_fn);
 
             if (pDescr->value != 0)
             { /* nCount specified by a reference to field holding value i.e. M_VAR_UINT_ARRAY(...) */
@@ -719,11 +727,16 @@ osmo_csn1_stream_decode(csnStream_t* ar, const CSN_DESCR* pDescr, struct bitvec 
               remaining_bits_len -= (no_of_bits * nCount);
               if (no_of_bits <= 8)
               {
+                if (nCount > nSizeArray) {
+                  LOGPC(DLCSN1, LOGL_ERROR,
+                        "error: %s: too many elements (%u > %u) in (variable) uint array. Increase its size!",
+                        pDescr->sz, nCount, nSizeArray);
+                  return ProcessError(readIndex, "osmo_csn1_stream_decode", CSN_ERROR_STREAM_NOT_SUPPORTED, pDescr);
+                }
                 pui8 = pui8DATA(data, pDescr->offset);
-
                 while (nCount > 0)
                 {
-		  *pui8 = bitvec_read_field(vector, readIndex,  no_of_bits);
+                  *pui8 = bitvec_read_field(vector, readIndex,  no_of_bits);
                   LOGPC(DLCSN1, LOGL_DEBUG, "%s = %u | ", pDescr->sz , (unsigned)*pui8);
                   pui8++;
                   bit_offset += no_of_bits;
@@ -732,11 +745,16 @@ osmo_csn1_stream_decode(csnStream_t* ar, const CSN_DESCR* pDescr, struct bitvec 
               }
               else if (no_of_bits <= 16)
               {
+                if (nCount * 2 > nSizeArray) {
+                  LOGPC(DLCSN1, LOGL_ERROR,
+                        "error: %s: too many elements (%u > %u) in (variable) uint array. Increase its size!",
+                        pDescr->sz, nCount, nSizeArray / 2);
+                  return ProcessError(readIndex, "osmo_csn1_stream_decode", CSN_ERROR_STREAM_NOT_SUPPORTED, pDescr);
+                }
                 pui16 = pui16DATA(data, pDescr->offset);
-
                 while (nCount > 0)
                 {
-		 *pui16 = bitvec_read_field(vector, readIndex,  no_of_bits);
+                  *pui16 = bitvec_read_field(vector, readIndex,  no_of_bits);
                   LOGPC(DLCSN1, LOGL_DEBUG, "%s = %u | ", pDescr->sz , *pui16);
                   pui16++;
                   bit_offset += no_of_bits;
