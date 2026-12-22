@@ -296,31 +296,38 @@ osmo_csn1_stream_decode(csnStream_t* ar, const CSN_DESCR* pDescr, struct bitvec 
       {
         gint16      Status;
         csnStream_t arT    = *ar;
-        gint16      nCount = pDescr->i;
-        guint16      nSize  = (guint16)(gint32)pDescr->value;
+        gint16      nElementCount = pDescr->i;
+        guint16     nSizeElement  = (guint16)(gint32)pDescr->value;
+        guint32     nSizeArray = (guint32)((uintptr_t)pDescr->aux_fn);
 
         pui8 = pui8DATA(data, pDescr->offset);
         if (pDescr->type == CSN_VARIABLE_TARRAY)
         { /* Count specified in field */
-          nCount = *pui8DATA(data, pDescr->i);
+          nElementCount = *pui8DATA(data, pDescr->i);
         }
         else if (pDescr->type == CSN_VARIABLE_TARRAY_OFFSET)
         { /* Count specified in field */
-          nCount = *pui8DATA(data, pDescr->i);
-	  /*  nCount--; the 1 offset is already taken into account in CSN_UINT_OFFSET */
+          nElementCount = *pui8DATA(data, pDescr->i);
+          /* nElementCount--; the 1 offset is already taken into account in CSN_UINT_OFFSET */
         }
 
-        while (nCount > 0)
+        if (nElementCount > nSizeArray) {
+          LOGPC(DLCSN1, LOGL_ERROR,
+                "error: %s: too many elements (%u > %u) in (variable) type array. Increase its size!",
+                pDescr->sz, nElementCount, nSizeArray);
+          return ProcessError(readIndex,"osmo_csn1_stream_decode", CSN_ERROR_STREAM_NOT_SUPPORTED, pDescr);
+        }
+
+        while (nElementCount > 0)
         { /* resulting array of length 0 is possible
            * but no bits shall be read from bitstream
            */
-
           LOGPC(DLCSN1, LOGL_DEBUG, "%s | ", pDescr->sz);
           osmo_csn1_stream_init(&arT, bit_offset, remaining_bits_len);
-	  Status = osmo_csn1_stream_decode(&arT, (const CSN_DESCR*)pDescr->descr.ptr, vector, readIndex, pui8);
+          Status = osmo_csn1_stream_decode(&arT, (const CSN_DESCR*)pDescr->descr.ptr, vector, readIndex, pui8);
           if (Status >= 0)
           {
-            pui8    += nSize;
+            pui8    += nSizeElement;
             remaining_bits_len = arT.remaining_bits_len;
             bit_offset         = arT.bit_offset;
           }
@@ -328,7 +335,7 @@ osmo_csn1_stream_decode(csnStream_t* ar, const CSN_DESCR* pDescr, struct bitvec 
           {
             return Status;
           }
-          nCount--;
+          nElementCount--;
         }
 
         pDescr++;
@@ -760,29 +767,37 @@ osmo_csn1_stream_decode(csnStream_t* ar, const CSN_DESCR* pDescr, struct bitvec 
           {
             gint16      Status;
             csnStream_t arT    = *ar;
-            guint16      nCount = (guint16) pDescr->i;
-            guint16      nSize  = (guint16)(guint32)pDescr->value;
+            gint16      nElementCount = pDescr->i;
+            guint16     nSizeElement  = (guint16)(gint32)pDescr->value;
+            guint32     nSizeArray = (guint32)((uintptr_t)pDescr->aux_fn);
 
             pui8  = pui8DATA(data, pDescr->offset);
 
             if (CSN_VARIABLE_TARRAY == pDescr->type)
             { /* Count specified in field */
-              nCount = *pui8DATA(data, pDescr->i);
+              nElementCount = *pui8DATA(data, pDescr->i);
             }
             else if (CSN_VARIABLE_TARRAY_OFFSET == pDescr->type)
             { /* Count specified in field */
-              nCount = *pui8DATA(data, pDescr->i);
-              nCount--; /* Offset 1 */
+              nElementCount = *pui8DATA(data, pDescr->i);
+              nElementCount--; /* Offset 1 */
             }
 
-            while (nCount--)    /* Changed to handle length = 0.  */
+            if (nElementCount > nSizeArray) {
+              LOGPC(DLCSN1, LOGL_ERROR,
+                    "error: %s: too many elements (%u > %u) in (variable) type array. Increase its size!",
+                    pDescr->sz, nElementCount, nSizeArray);
+              return ProcessError(readIndex,"osmo_csn1_stream_decode", CSN_ERROR_STREAM_NOT_SUPPORTED, pDescr);
+            }
+
+            while (nElementCount--)    /* Changed to handle length = 0.  */
             {
               LOGPC(DLCSN1, LOGL_DEBUG, "%s | ", pDescr->sz);
               osmo_csn1_stream_init(&arT, bit_offset, remaining_bits_len);
 	      Status = osmo_csn1_stream_decode(&arT, (const CSN_DESCR*)pDescr->descr.ptr, vector, readIndex, pui8);
               if (Status >= 0)
               {
-                pui8    += nSize;
+                pui8    += nSizeElement;
                 remaining_bits_len = arT.remaining_bits_len;
                 bit_offset         = arT.bit_offset;
               }
